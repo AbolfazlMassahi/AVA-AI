@@ -1,0 +1,7 @@
+name: ava_audio
+description: Local 16kHz/24kHz PCM audio buffer handling, real-time RMS amplitude metering, VAD state machine, and voice-cloning reference audio quality validation.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"

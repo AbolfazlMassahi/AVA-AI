@@ -1,0 +1,12 @@
+name: ava_design_system
+description: Shared Flutter visual design system for AVA AI (HooshAban) — Dark Obsidian-Violet default with Light theme, Vazirmatn Persian RTL, and Voice Orb components.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter

@@ -1,0 +1,8 @@
+name: ava_ai_monorepo
+publish_to: none
+description: "AVA AI V2.0 — HooshAban Cross-Platform Offline Persian AI Assistant (Android & iOS)"
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dev_dependencies:
+  melos: ^6.2.0

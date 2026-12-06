@@ -1,0 +1,29 @@
+name: ava_ai_monorepo
+repository: https://github.com/hooshaban/ava-ai-v2
+
+packages:
+  - apps/**
+  - packages/**
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    run: dart analyze --fatal-infos
+    exec:
+      concurrency: 4
+    description: Run static analysis across all AVA Dart and Flutter packages.
+
+  test:all:
+    run: flutter test
+    exec:
+      concurrency: 2
+    packageFilters:
+      dirExists: test
+    description: Run unit and widget tests across all packages.
+
+  format:check:
+    run: dart format --output=none --set-exit-if-changed .
+    description: Verify Dart formatting across the monorepo.

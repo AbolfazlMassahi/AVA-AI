@@ -1,0 +1,10 @@
+name: ava_llm
+description: Dart FFI bridge and background isolate worker for local llama.cpp streaming inference in AVA AI V2.0.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ffi: ^2.1.3

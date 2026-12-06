@@ -1,0 +1,6 @@
+{
+  "name": "AVA AI V2.0 — Cross-Platform Monorepo Studio",
+  "description": "Exportable Flutter, Dart, C++, Android, and iOS monorepo for AVA AI (آوا) by HooshAban — an offline-first Persian voice and executive AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

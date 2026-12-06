@@ -1,0 +1,2 @@
+-keep class com.hooshaban.ava.** { *; }
+-dontwarn java.lang.invoke.StringConcatFactory

@@ -1,0 +1,10 @@
+name: ava_security
+description: Platform-key isolation (Android Keystore / Apple Keychain) and encrypted versioned portable .avabackup export/import between Android and iOS without cloud dependency.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  cryptography: ^2.7.0

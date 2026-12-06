@@ -1,0 +1,11 @@
+name: ava_agent
+description: Local executive assistant agent for task planning, local notifications, meeting transcription storage, and daily briefings.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_core:
+    path: ../ava_core

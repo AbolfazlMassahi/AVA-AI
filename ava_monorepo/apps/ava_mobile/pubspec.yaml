@@ -1,0 +1,68 @@
+name: ava_mobile
+description: AVA AI (آوا) — HooshAban Cross-Platform Offline Persian AI Assistant for Android and iOS.
+publish_to: none
+version: 2.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+  file_picker: ^8.1.7
+  flutter_secure_storage: ^9.2.2
+  flutter_local_notifications: ^18.0.1
+  ava_design_system:
+    path: ../../packages/ava_design_system
+  ava_core:
+    path: ../../packages/ava_core
+  ava_audio:
+    path: ../../packages/ava_audio
+  ava_llm:
+    path: ../../packages/ava_llm
+  ava_stt:
+    path: ../../packages/ava_stt
+  ava_tts:
+    path: ../../packages/ava_tts
+  ava_voice_cloning:
+    path: ../../packages/ava_voice_cloning
+  ava_linguistics:
+    path: ../../packages/ava_linguistics
+  ava_rag:
+    path: ../../packages/ava_rag
+  ava_memory:
+    path: ../../packages/ava_memory
+  ava_agent:
+    path: ../../packages/ava_agent
+  ava_security:
+    path: ../../packages/ava_security
+  ava_hardware:
+    path: ../../packages/ava_hardware
+  ava_model_manager:
+    path: ../../packages/ava_model_manager
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/manifests/device_profiles.json
+    - assets/manifests/models_catalog.json
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Vazirmatn-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700

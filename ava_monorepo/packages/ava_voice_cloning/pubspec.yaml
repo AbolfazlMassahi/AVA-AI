@@ -1,0 +1,13 @@
+name: ava_voice_cloning
+description: Authorized local voice cloning workflow with explicit consent ledger, audio quality gate, encrypted speaker conditioning, and cross-platform Android/iOS parity.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_audio:
+    path: ../ava_audio
+  ava_tts:
+    path: ../ava_tts

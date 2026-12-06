@@ -1,0 +1,7 @@
+name: ava_linguistics
+description: Shared cross-platform Persian linguistic engine (normalization, Ezafe detection, number/date expansion, mixed Persian-English handling, custom pronunciation dictionary, and Persian G2P).
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"

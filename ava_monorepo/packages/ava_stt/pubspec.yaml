@@ -1,0 +1,11 @@
+name: ava_stt
+description: Offline Persian speech-to-text controller bridging 16kHz PCM audio to whisper.cpp via Dart FFI background isolates.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_llm:
+    path: ../ava_llm

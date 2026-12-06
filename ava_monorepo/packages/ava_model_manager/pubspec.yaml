@@ -1,0 +1,10 @@
+name: ava_model_manager
+description: Offline model manifest manager, SHA-256 integrity verification, commercial licensing check, and local storage accounting.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.6

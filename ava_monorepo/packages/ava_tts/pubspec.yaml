@@ -1,0 +1,11 @@
+name: ava_tts
+description: Persian Neural TTS orchestrator supporting Pocket-TTS Farsi V2 ONNX (research candidate with verification gate) and Piper/VITS Persian fallback.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_linguistics:
+    path: ../ava_linguistics

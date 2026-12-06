@@ -1,0 +1,14 @@
+name: ava_core
+description: Core domain contracts, SQLite schema with parameterized migrations, and error types for AVA AI V2.0.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite: ^2.4.1
+  path: ^1.9.0

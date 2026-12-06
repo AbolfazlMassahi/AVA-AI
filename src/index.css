@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ava-bg: #F5F7FC;
+    --ava-surface: #FFFFFF;
+    --ava-surface-elevated: #EEF2FB;
+    --ava-border: #DCE3F2;
+    --ava-fg: #0F172A;
+    --ava-muted: #475569;
+    --ava-primary: #6D28D9;
+    --ava-accent: #0891B2;
+  }
+
+  .dark {
+    --ava-bg: #070B19;
+    --ava-surface: #10172E;
+    --ava-surface-elevated: #172040;
+    --ava-border: #253058;
+    --ava-fg: #F1F5F9;
+    --ava-muted: #94A3B8;
+    --ava-primary: #8B5CF6;
+    --ava-accent: #22D3EE;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    background-color: var(--ava-bg);
+    color: var(--ava-fg);
+  }
+
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  html[lang="ar"] body {
+    font-family: "Noto Sans Arabic", "Vazirmatn", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  .font-persian {
+    font-family: "Vazirmatn", "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

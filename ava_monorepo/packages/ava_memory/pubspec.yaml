@@ -1,0 +1,11 @@
+name: ava_memory
+description: Persistent structured long-term personal memory (درباره من، اهداف، پروژه‌ها، ترجیحات) backed by local SQLite.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_core:
+    path: ../ava_core

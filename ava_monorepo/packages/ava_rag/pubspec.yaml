@@ -1,0 +1,12 @@
+name: ava_rag
+description: Local document ingestion, Persian-aware chunking, quantized embedding indexing, and cosine-similarity retrieval over SQLite.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  ava_core:
+    path: ../ava_core
+  crypto: ^3.0.6

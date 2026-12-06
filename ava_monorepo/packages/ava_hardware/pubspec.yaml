@@ -1,0 +1,7 @@
+name: ava_hardware
+description: Cross-platform device detection, Galaxy A52s & iPhone 14 Pro Max AI profile selection, thermal/memory pressure handling, and dynamic CPU fallback.
+version: 2.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"

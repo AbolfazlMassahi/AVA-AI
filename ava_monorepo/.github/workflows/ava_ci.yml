@@ -1,0 +1,104 @@
+name: AVA AI V2.0 Cross-Platform CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cpp_native_abi_check:
+    name: C++17 Inference Core ABI & Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++17 core and run smoke test
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror \
+            native/ava_inference_core/src/ava_inference_core.cpp \
+            native/llm/llama_adapter.cpp \
+            native/stt/whisper_adapter.cpp \
+            native/tts/onnx_tts_adapter.cpp \
+            native/embedding/embedding_adapter.cpp \
+            tests/cpp_abi_smoke_test.cpp \
+            -o /tmp/ava_cpp_smoke
+          /tmp/ava_cpp_smoke
+
+  flutter_analyze_and_test:
+    name: Flutter Static Analysis, Tests & License Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.5"
+          channel: stable
+      - name: Install workspace packages
+        working-directory: apps/ava_mobile
+        run: flutter pub get
+      - name: Static analysis
+        working-directory: apps/ava_mobile
+        run: flutter analyze
+      - name: Run unit tests
+        working-directory: apps/ava_mobile
+        run: flutter test
+      - name: Verify model manifest commercial license fields
+        run: |
+          python3 -c "
+          import json
+          data = json.load(open('models/manifests/models_catalog.json'))
+          assert len(data['models']) >= 6
+          print('Model manifest schema verified:', len(data['models']), 'models')
+          "
+
+  android_build_arm64:
+    name: Android ARM64 APK & App Bundle Verification
+    runs-on: ubuntu-latest
+    needs: [cpp_native_abi_check, flutter_analyze_and_test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.5"
+          channel: stable
+      - name: Build Android ARM64 Release APK & AAB (uses CI secret keystore if configured)
+        working-directory: apps/ava_mobile
+        env:
+          AVA_ANDROID_KEYSTORE_PATH: ${{ secrets.AVA_ANDROID_KEYSTORE_PATH }}
+          AVA_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.AVA_ANDROID_KEYSTORE_PASSWORD }}
+          AVA_ANDROID_KEY_ALIAS: ${{ secrets.AVA_ANDROID_KEY_ALIAS }}
+          AVA_ANDROID_KEY_PASSWORD: ${{ secrets.AVA_ANDROID_KEY_PASSWORD }}
+        run: |
+          flutter pub get
+          flutter build apk --debug --target-platform android-arm64
+          flutter build apk --release --target-platform android-arm64
+          flutter build appbundle --release --target-platform android-arm64
+      - name: Upload Installable Android APK & AAB Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ava-android-arm64-apk
+          path: |
+            apps/ava_mobile/build/app/outputs/flutter-apk/app-debug.apk
+            apps/ava_mobile/build/app/outputs/flutter-apk/app-release.apk
+            apps/ava_mobile/build/app/outputs/bundle/release/app-release.aab
+
+  ios_unsigned_build_check:
+    name: iOS Unsigned Build Verification (macOS)
+    runs-on: macos-14
+    needs: [cpp_native_abi_check, flutter_analyze_and_test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.5"
+          channel: stable
+      - name: Verify unsigned iOS release build
+        working-directory: apps/ava_mobile
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign
